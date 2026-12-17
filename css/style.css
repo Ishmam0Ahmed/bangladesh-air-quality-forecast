@@ -1,3 +1,5 @@
+/* Bangladesh Air Quality Forecast, by Ishmam Ahmed (https://github.com/Ishmam0Ahmed) */
+
 :root {
   --sky: #dce4e7;
   --smog: #cbb98c;
@@ -61,11 +63,29 @@ footer {
   padding-bottom: 2rem;
 }
 
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-bottom: 2.5rem;
+}
+
 .picker {
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  margin-bottom: 2.5rem;
+}
+
+.byline {
+  margin: 0;
+  color: var(--muted);
+}
+
+.byline a {
+  color: var(--ink);
+  font-weight: 650;
 }
 
 .picker label {
@@ -426,7 +446,7 @@ a {
     padding-top: 1.5rem;
   }
 
-  .picker {
+  .topbar {
     margin-bottom: 1.75rem;
   }
 
