@@ -9,6 +9,8 @@ A web app that shows the current fine-particle pollution (PM2.5) in eight Bangla
 
 **[Open the live demo](https://ishmam0ahmed.github.io/bangladesh-air-quality-forecast/)**
 
+Built by **[Ishmam Ahmed](https://github.com/Ishmam0Ahmed)**, a Computer Science and Engineering (Data Science) student at East West University, Dhaka.
+
 ## What it does
 
 - Fetches 92 days of hourly PM2.5 and US AQI for Dhaka, Chattogram, Khulna, Rajshahi, Sylhet, Barishal, Rangpur or Mymensingh.
@@ -73,6 +75,13 @@ npm test
 - A linear model with lagged features is a strong, explainable baseline but cannot anticipate sudden changes driven by weather it has not seen, such as a storm clearing the air.
 - This is not health advice. For official information, follow the Bangladesh Department of Environment.
 
+## Author
+
+**Ishmam Ahmed**, Computer Science and Engineering (Data Science), East West University, Dhaka.
+
+- GitHub: [@Ishmam0Ahmed](https://github.com/Ishmam0Ahmed)
+- Other work: [oral cancer detection with an attention-CNN ensemble](https://github.com/Ishmam0Ahmed/oscc-attention-cnn-ensemble), [grapheme-to-phoneme models compared](https://github.com/Ishmam0Ahmed/g2p-cmudict-rnn-attention-transformer)
+
 ## License
 
-[MIT](LICENSE). Air quality data: CAMS via Open-Meteo, used under their non-commercial terms with attribution.
+[MIT](LICENSE) © 2026 Ishmam Ahmed. Air quality data: CAMS via Open-Meteo, used under their non-commercial terms with attribution.
