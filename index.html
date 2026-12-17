@@ -1,9 +1,11 @@
 <!doctype html>
+<!-- Bangladesh Air Quality Forecast, by Ishmam Ahmed (https://github.com/Ishmam0Ahmed) -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Bangladesh Air Quality Forecast</title>
+  <title>Bangladesh Air Quality Forecast by Ishmam Ahmed</title>
+  <meta name="author" content="Ishmam Ahmed">
   <meta name="description" content="Live PM2.5 for eight Bangladeshi cities, with a 24-hour forecast from a model that trains in your browser.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23CBB98C'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%232F5D8A'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,9 +18,12 @@
   <div class="haze" aria-hidden="true"></div>
 
   <header class="hero">
-    <div class="picker">
-      <label for="city">City</label>
-      <select id="city"></select>
+    <div class="topbar">
+      <div class="picker">
+        <label for="city">City</label>
+        <select id="city"></select>
+      </div>
+      <p class="byline">Made by <a href="https://github.com/Ishmam0Ahmed">Ishmam Ahmed</a></p>
     </div>
     <h1 id="headline">Loading the air in Dhaka…</h1>
     <p id="subline" class="subline"></p>
