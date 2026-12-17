@@ -2,6 +2,11 @@
   "name": "bangladesh-air-quality-forecast",
   "version": "1.0.0",
   "description": "Live PM2.5 for Bangladeshi cities with a 24-hour forecast from a ridge regression model trained in the browser.",
+  "homepage": "https://ishmam0ahmed.github.io/bangladesh-air-quality-forecast/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Ishmam0Ahmed/bangladesh-air-quality-forecast.git"
+  },
   "type": "module",
   "private": true,
   "scripts": {
@@ -11,6 +16,9 @@
   "engines": {
     "node": ">=20"
   },
-  "author": "Ishmam Ahmed",
+  "author": {
+    "name": "Ishmam Ahmed",
+    "url": "https://github.com/Ishmam0Ahmed"
+  },
   "license": "MIT"
 }
