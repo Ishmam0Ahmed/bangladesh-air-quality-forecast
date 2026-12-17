@@ -1,0 +1,16 @@
+{
+  "name": "bangladesh-air-quality-forecast",
+  "version": "1.0.0",
+  "description": "Live PM2.5 for Bangladeshi cities with a 24-hour forecast from a ridge regression model trained in the browser.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "start": "python3 -m http.server 8000"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "author": "Ishmam Ahmed",
+  "license": "MIT"
+}
