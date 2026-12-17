@@ -1,3 +1,5 @@
+// Bangladesh Air Quality Forecast, by Ishmam Ahmed (https://github.com/Ishmam0Ahmed)
+//
 // Air quality reference values.
 
 /** WHO 2021 air quality guideline for 24-hour mean PM2.5, in µg/m³. */
