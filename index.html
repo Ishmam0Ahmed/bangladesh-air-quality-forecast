@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bangladesh Air Quality Forecast</title>
+  <meta name="description" content="Live PM2.5 for eight Bangladeshi cities, with a 24-hour forecast from a model that trains in your browser.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23CBB98C'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%232F5D8A'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="src/app.js"></script>
+</head>
+<body class="loading">
+  <div class="haze" aria-hidden="true"></div>
+
+  <header class="hero">
+    <div class="picker">
+      <label for="city">City</label>
+      <select id="city"></select>
+    </div>
+    <h1 id="headline">Loading the air in Dhaka…</h1>
+    <p id="subline" class="subline"></p>
+    <button id="retry" class="retry" type="button" hidden>Try again</button>
+
+    <dl class="facts">
+      <div>
+        <dt>US AQI now</dt>
+        <dd><span id="aqi-value">–</span> <span id="aqi-chip" class="chip">–</span></dd>
+      </div>
+      <div>
+        <dt>Forecast peak, next 24 hours</dt>
+        <dd><span id="peak-value">–</span> µg/m³ <span id="peak-time" class="soft"></span></dd>
+      </div>
+    </dl>
+    <p id="updated" class="updated"></p>
+  </header>
+
+  <main>
+    <section class="chart-section" aria-labelledby="chart-title">
+      <h2 id="chart-title">The past week and the next 24 hours</h2>
+      <div id="chart" class="chart" role="img" aria-label="Line chart of hourly PM2.5 for the past week, with two 24-hour forecasts and the WHO guideline."></div>
+      <ul class="legend">
+        <li class="observed">Estimated PM2.5, past week</li>
+        <li class="model">This model's forecast</li>
+        <li class="cams">CAMS forecast, for comparison</li>
+        <li class="guide">WHO 24-hour guideline, 15 µg/m³</li>
+      </ul>
+    </section>
+
+    <div class="duo">
+      <section class="prose" aria-labelledby="bt-title">
+        <h2 id="bt-title">How good is the forecast?</h2>
+        <p id="bt-summary">Testing the model on the last 14 days…</p>
+        <table id="bt-table" hidden>
+          <caption>Average error of 24-hour forecasts over the last 14 days</caption>
+          <thead>
+            <tr><th scope="col">Method</th><th scope="col" class="num">Mean absolute error (µg/m³)</th></tr>
+          </thead>
+          <tbody>
+            <tr class="ours"><th scope="row">This model</th><td id="bt-model" class="num"></td></tr>
+            <tr><th scope="row">Same hours as the day before</th><td id="bt-naive" class="num"></td></tr>
+            <tr><th scope="row">Last value, carried forward</th><td id="bt-persist" class="num"></td></tr>
+          </tbody>
+        </table>
+        <p class="soft">Every test day is forecast by a model retrained from scratch on the data before it, so the score never benefits from knowing the future.</p>
+      </section>
+
+      <section class="prose" aria-labelledby="how-title">
+        <h2 id="how-title">How it works</h2>
+        <ol class="steps">
+          <li>Your browser downloads 92 days of hourly PM2.5 for the chosen city from the Open-Meteo air quality service.</li>
+          <li>For each of the next 24 hours it builds a small table of clues: the latest value, the same hour on the previous two days and the previous week, the 24-hour average, and the time of day.</li>
+          <li>It fits 24 ridge regression models, one per hour ahead, on the past 60 days. Nothing is sent to a server; the training runs on your device in a fraction of a second.</li>
+          <li>It replays the last 14 days to measure how far off those forecasts would have been, next to two simple baselines.</li>
+        </ol>
+      </section>
+    </div>
+  </main>
+
+  <footer class="prose">
+    <p>Data: CAMS ENSEMBLE air quality forecasts from the Copernicus Atmosphere Monitoring Service, served by <a href="https://open-meteo.com/">Open-Meteo</a>. The values are model estimates on a roughly 45 km grid, not readings from ground monitors, so use them for trends rather than exact street-level numbers.</p>
+    <p>Built by <a href="https://github.com/Ishmam0Ahmed">Ishmam Ahmed</a>. The source code, tests and method notes are <a href="https://github.com/Ishmam0Ahmed/bangladesh-air-quality-forecast">on GitHub</a>.</p>
+  </footer>
+</body>
+</html>
