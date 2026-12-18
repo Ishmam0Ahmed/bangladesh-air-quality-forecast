@@ -1,3 +1,5 @@
+// Bangladesh Air Quality Forecast, by Ishmam Ahmed (https://github.com/Ishmam0Ahmed)
+//
 // Fetches hourly air quality from the Open-Meteo Air Quality API (CAMS data).
 
 const ENDPOINT = "https://air-quality-api.open-meteo.com/v1/air-quality";
