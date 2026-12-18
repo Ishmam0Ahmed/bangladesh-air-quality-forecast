@@ -1,3 +1,5 @@
+// Bangladesh Air Quality Forecast, by Ishmam Ahmed (https://github.com/Ishmam0Ahmed)
+//
 // Forecasting model: direct multi-horizon ridge regression on lagged PM2.5.
 //
 // For every horizon h = 1..24 a separate linear model predicts y[t] from
