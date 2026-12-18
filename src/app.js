@@ -1,3 +1,5 @@
+// Bangladesh Air Quality Forecast, by Ishmam Ahmed (https://github.com/Ishmam0Ahmed)
+
 import { fetchAirQuality } from "./api.js";
 import { forecast, backtest, HORIZON } from "./model.js";
 import { usAqiCategory, whoMultiple, hazeLevel, WHO_24H_PM25 } from "./aqi.js";
