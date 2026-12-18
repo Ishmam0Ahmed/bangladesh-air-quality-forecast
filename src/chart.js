@@ -1,3 +1,5 @@
+// Bangladesh Air Quality Forecast, by Ishmam Ahmed (https://github.com/Ishmam0Ahmed)
+//
 // A small dependency-free SVG time-series chart with a hover readout.
 
 const SVG_NS = "http://www.w3.org/2000/svg";
